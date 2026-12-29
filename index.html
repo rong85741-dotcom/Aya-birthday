@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ary" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عيد ميلاد سعيد يا آية</title>
+<meta name="claude:search" content="A playful pink birthday page in Moroccan Darija for Aya, with step-by-step surprises, a runaway gift button, candles to blow out and a closing message.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd9e8;--card:#fff;--ink:#5a0f33;--pink:#d6246e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#3a0d24;--card:#541637;--ink:#ffe3ef;--pink:#e83e85}}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 19px/1.7 "Baloo Bhaijaan 2",Tahoma,sans-serif;display:grid;place-items:center;overflow-x:hidden}
+main{width:min(90%,420px);background:var(--card);border-radius:32px;padding:28px 20px;text-align:center;position:relative;z-index:2;animation:in .5s}
+@keyframes in{from{transform:scale(.8) rotate(-4deg);opacity:0}}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 12px}
+button{font:800 1.05rem "Baloo Bhaijaan 2",Tahoma,sans-serif;background:var(--pink);color:#fff;border:0;border-radius:99px;padding:10px 24px;margin:8px;cursor:pointer;transition:transform .2s}
+#mute{position:fixed;top:env(safe-area-inset-top,0);left:0;z-index:5}
+.cert{border:6px double var(--pink);border-radius:12px;padding:12px}
+.candles{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.candles button{width:34px;height:64px;padding:0;margin:2px;border-radius:8px;font-size:1.3rem}
+.f{position:fixed;pointer-events:none;top:-20px;width:9px;height:14px;z-index:4;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.b{position:fixed;bottom:-80px;font-size:3rem;background:none;padding:0;margin:0;animation:up 11s linear forwards;z-index:1}
+@keyframes up{to{transform:translateY(-120vh)}}
+body{background-image:radial-gradient(#ff5fa255 5px,transparent 6px),radial-gradient(#ffc23d66 4px,transparent 5px);background-size:70px 70px,46px 46px}
+body::after{content:"";position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;height:30px;background:conic-gradient(from -30deg at 50% 100%,#ff5fa2 60deg,#0000 0) 0 0/34px 30px repeat-x;pointer-events:none}
+#mute{top:calc(env(safe-area-inset-top,0px) + 30px)}
+main{border:4px dashed var(--pink);box-shadow:0 0 0 10px var(--card),0 18px 40px #0004}
+h1{color:var(--pink)}
+button:active{transform:scale(.92)}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g button{margin:0;padding:8px 0;font-size:2rem;border-radius:16px}
+.area{position:relative;height:230px}#k{position:absolute;left:35%;top:30%;margin:0;font-size:2.4rem;padding:4px 12px}
+</style>
+</head>
+<body>
+<button id="mute">سكت 🔇</button>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s);
+let ac,out,music,muted=false,loop,step=0;
+function tone(f,d=.15,type='sine',when=0,v=.2,to){
+ if(!ac)return;const t=ac.currentTime+when,e=t+d*2.5;
+ [1,2,3].forEach(h=>{const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.setValueAtTime(f*h,t);if(to)o.frequency.exponentialRampToValueAtTime(to*h,e);
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v/(h*h),t+.015);g.gain.exponentialRampToValueAtTime(.001,e);
+  o.connect(g).connect(out);o.start(t);o.stop(e)})}
+function noise(when,v){if(!ac)return;const n=ac.sampleRate*.08|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);
+ for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**3;
+ const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=1500;g.gain.value=v;s.connect(q).connect(g).connect(out);s.start(ac.currentTime+when)}
+function start(){
+ if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+ ac=new A();out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);ac.resume();
+ const tune=[523,659,784,659,880,784,659,0,587,698,880,698,784,659,523,0];
+ const play=()=>tune.forEach((n,i)=>n&&tone(n,.25,'triangle',i*.28,.07));
+ play();loop=setInterval(play,tune.length*280)}
+const click=()=>tone(600,.08,'square',0,.15);
+const clap=()=>{for(let i=0;i<120;i++)noise(Math.random()*2.5,.5)};
+const win=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,0,i*.12,.2));
+function confetti(){for(let i=0;i<70;i++){const c=document.createElement('i');c.className='f';
+ c.style.cssText=`left:${Math.random()*100}%;background:hsl(${300+Math.random()*90},90%,60%);animation-delay:${Math.random()}s`;
+ document.body.append(c);setTimeout(()=>c.remove(),4000)}}
+const jokes=['مبروك! ربحتي والو','الكيكة فينا هي؟','كبرتي، الله يحسن العوان','هاد البالون كان غالي!','16 عام ديال الحماق'];
+setInterval(()=>{if(document.hidden)return;const b=document.createElement('button');b.className='b';b.textContent='🎈';
+ b.style.left=Math.random()*80+'%';
+ b.onclick=()=>{tone(900,.12,'sine',0,.4,120);b.style.animationPlayState='paused';b.style.font='800 1rem "Baloo Bhaijaan 2"';b.style.color='var(--ink)';b.textContent=jokes[Math.random()*jokes.length|0];setTimeout(()=>b.remove(),1500)};
+ document.body.append(b);setTimeout(()=>b.remove(),12000)},2200);
+function show(html){const m=$('#m');m.innerHTML=html;m.style.animation='none';m.offsetWidth;m.style.animation=''}
+function next(){if($('#n'))return;const b=document.createElement('button');b.id='n';b.textContent='التالي';
+ b.onclick=()=>{click();pages[++step]()};$('#m').append(document.createElement('br'),b)}
+const pages=[
+()=>{show('<h1>عيد ميلاد سعيد يا آية! 🎉</h1><p>كاين شي مفاجأة كتسناك</p><button id="go">دخلي 🎁</button>');
+ $('#go').onclick=()=>{start();click();confetti();pages[++step]()}},
+()=>{show('<h1>واش باغة كادو؟</h1><p id="t">تشديه إلا قدرتي</p><button id="g">آه باغة!</button>');
+ let n=0;const g=$('#g');g.onclick=()=>{
+  if(n<5){n++;tone(300,.3,'sawtooth',0,.2,900);g.style.transform=`translate(${(n%2?1:-1)*(40+Math.random()*60)}px,${Math.random()*80-30}px)`;$('#t').textContent=['هربات!','عاوتاني؟','قربتي...','ما عندكش مع الزربة','صافي عييت'][n-1]}
+  else{click();g.remove();$('#t').textContent='الكادو هو... تهنئة فابور! القيمة ديالها: ما كتقدرش بثمن (حيت ما خلصنا والو) 😂';next()}}},
+()=>{show('<div class="cert"><h1>شهادة رسمية 📜</h1><p>كنشهدو بلي <b>آية</b> كبرات بعام، ولكن العقل مازال كنتسناوه.</p><p>الطابع: لجنة الكيكة 🍰</p></div>');next()},
+()=>{show('<h1>سكانير ديال العمر</h1><p id="t">حطي صبعك وتسناي</p><button id="s">سكانيي 🔍</button>');
+ $('#s').onclick=e=>{e.target.remove();$('#t').textContent='كنقلبو...';for(let i=0;i<8;i++)tone(1100,.1,'square',i*.35,.12);
+  setTimeout(()=>{$('#t').innerHTML='النتيجة: 16 عام<br>نسبة الحماق: 99%<br>نسبة أنها غادي توزع الكيكة: 0%';next()},2900)}},
+()=>{show('<h1>طفي الشموع 🎂</h1><p>وركي على كل شمعة</p><div class="candles"></div><div style="font-size:5rem">🎂</div><p id="t"></p>');
+ let left=16;for(let i=0;i<16;i++){const c=document.createElement('button');c.textContent='🔥';c.setAttribute('aria-label','شمعة');
+  c.onclick=()=>{c.textContent='💨';c.disabled=true;tone(400,.2,'sine',0,.25,80);if(!--left){confetti();$('#t').textContent='الله يسمع منك! دابا فين هي الكيكة؟';next()}};$('.candles').append(c)}},
+()=>{show('<h1>لعبة الذاكرة 🧠</h1><p>لقاي كل جوج بحال بحال</p><div class="g"></div>');
+ let open=[],found=0;'🎂🎁🎈🍩🍕👑'.match(/./gu).flatMap(x=>[x,x]).sort(()=>Math.random()-.5).forEach(x=>{const c=document.createElement('button');c.textContent='❔';
+  c.onclick=()=>{if(open.length>1||c.textContent!=='❔')return;click();c.textContent=x;open.push(c);if(open.length<2)return;
+   const[a,b]=open;if(a.textContent===b.textContent){open=[];win();if(++found===6){confetti();next()}}else setTimeout(()=>{a.textContent=b.textContent='❔';open=[]},800)};$('.g').append(c)})},
+()=>{show('<h1>شدي الكيكة! 🍰</h1><p id="t">شديها 10 مرات قبل ما تهرب</p><div class="area"><button id="k">🍰</button></div>');
+ let n=0,timer;const k=$('#k'),move=()=>{if(!k.isConnected||n>=10)return clearInterval(timer);k.style.left=Math.random()*75+'%';k.style.top=Math.random()*70+'%'};
+ timer=setInterval(move,1000);k.onclick=()=>{if(n>=10)return;n++;tone(500+n*60,.15,0,0,.25);$('#t').textContent=n+' / 10';move();if(n===10){$('#t').textContent='شديتيها! دابا قسميها معانا 😂';win();confetti();next()}}},
+()=>{show('<h1>لآية 🎀</h1><p>آية، مورا هاد الضحك كامل، بغيت نقول ليك كلمة من نيتي. عام آخر داز، بالأيام الزوينة وحتى الصعيبة، ودابا قدامك عام جديد. كنتمنى يعطيك الفرحة اللي كتستاهلي، ويحقق ليك داكشي اللي كتدعي بيه فخاطرك.</p><p>وإلا شي نهار تقالت عليك الدنيا ولا شكيتي فراسك، تفكري بلي قادة على بزاف، وبلي كاين اللي كيتمنى ليك الخير. صاحبة بحالك تستاهلي كل خير. الله يحفظك ويخليك للي كيعزوك. عيد ميلاد سعيد! 🎉</p><p><b>من ريان</b></p>');confetti();clap()}
+];
+$('#mute').onclick=()=>{muted=!muted;if(out)out.gain.value=muted?0:1;$('#mute').textContent=muted?'شعل 🔊':'سكت 🔇'};
+function gate(){show('<h1>دخل الكود 🔐</h1><p>الكود عند ريان 😉 سولو عليه ودخلي باش تبان المفاجأة</p><input id="pw" inputmode="numeric" style="font:800 1.2rem sans-serif;width:70%;padding:8px;text-align:center;border-radius:14px;border:2px solid var(--pink)"><br><button id="ok">دخول</button><p id="err"></p>');
+ const tryIt=()=>{if($('#pw').value.trim()==='1230')pages[0]();else $('#err').textContent='الكود غالط، عاود'};
+ $('#ok').onclick=tryIt;$('#pw').onkeydown=e=>{if(e.key==='Enter')tryIt()}}
+gate();
+</script>
+</body>
+</html>
